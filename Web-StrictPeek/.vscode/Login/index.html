@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Log in to your StrictPeek account.">
+	<title>Log In — StrictPeek</title>
+	<link rel="stylesheet" href="index.css">
+</head>
+<body>
+	<header class="site-header">
+		<nav class="nav container" aria-label="Main navigation">
+			<a href="../Homepage/index.html" class="brand">
+				<span class="brand-icon">SP</span>
+				<span>StrictPeek</span>
+			</a>
+
+			<div class="nav-links">
+				<a href="../Homepage/index.html">Home</a>
+				<a href="../Download/index.html">Download</a>
+				<a href="../Registration/index.html">Register</a>
+			</div>
+
+			<div class="nav-actions">
+				<a class="login-button active" href="#login" aria-current="page">Log In</a>
+				<a class="register-button" href="../Registration/index.html">Register</a>
+			</div>
+		</nav>
+	</header>
+
+	<main class="auth-main container">
+		<section id="login" class="auth-card" aria-labelledby="page-title">
+			<h1 id="page-title">Log in</h1>
+			<p>Log in to continue to your StrictPeek account.</p>
+
+			<form action="#" method="post">
+				<fieldset>
+					<legend>Login details</legend>
+
+					<p>
+						<label for="email">Email address</label>
+						<input type="email" id="email" name="email" autocomplete="email" required>
+					</p>
+
+					<p>
+						<label for="password">Password</label>
+						<input type="password" id="password" name="password" autocomplete="current-password" required>
+					</p>
+				</fieldset>
+
+				<div class="form-options">
+					<label class="remember-option" for="remember-me">
+						<input type="checkbox" id="remember-me" name="rememberMe">
+						<span>Remember me</span>
+					</label>
+					<a href="#forgot-password">Forgot password?</a>
+				</div>
+
+				<button type="submit" class="primary-button">Log in</button>
+			</form>
+
+			<p class="auth-footer">Don't have an account? <a href="../Registration/index.html">Create an account</a></p>
+		</section>
+	</main>
+</body>
+</html>

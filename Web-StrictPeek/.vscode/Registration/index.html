@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create an Account — StrictPeek</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+        <a href="../Homepage/index.html" class="brand">
+            <span class="brand-icon">SP</span>
+            <span>StrictPeek</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="../Homepage/index.html">Home</a>
+            <a href="../Download/index.html">Download</a>
+            <a href="#registration" class="active">Register</a>
+        </div>
+
+        <div class="nav-actions">
+            <a class="login-button" href="../Admin/index.html">Log In</a>
+            <a class="register-button" href="#registration">Register</a>
+        </div>
+    </nav>
+</header>
+
+<main class="auth-main container">
+    <section id="registration" class="auth-card" aria-labelledby="page-title">
+        <h1 id="page-title">Create your account</h1>
+        <p>Register to get started with StrictPeek.</p>
+
+        <form action="#" method="post">
+            <fieldset>
+                <legend>Account details</legend>
+
+                <p>
+                    <label for="full-name">Full name</label>
+                    <input type="text" id="full-name" name="fullName" autocomplete="name" required>
+                </p>
+
+                <p>
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </p>
+
+                <p>
+                    <label for="account-type">I am registering as</label>
+                    <select id="account-type" name="accountType" required>
+                        <option value="" selected disabled>Select an account type</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+                    <small>Use at least 8 characters.</small>
+                </p>
+
+                <p>
+                    <label for="confirm-password">Confirm password</label>
+                    <input type="password" id="confirm-password" name="confirmPassword" autocomplete="new-password" minlength="8" required>
+                </p>
+            </fieldset>
+
+            <p class="checkbox-row">
+                <input type="checkbox" id="terms" name="termsAccepted" required>
+                <label for="terms">I agree to the terms and privacy policy.</label>
+            </p>
+
+            <button type="submit" class="primary-button">Create account</button>
+        </form>
+
+        <p class="auth-footer">Already have an account? <a href="../Admin/index.html">Log in</a></p>
+    </section>
+</main>
+
+</body>
+</html>

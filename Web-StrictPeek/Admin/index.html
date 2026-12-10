@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — StrictPeek</title>
+ 
+    <link rel="stylesheet" href="../Homepage/index.css"> 
+    <style>
+        body { background-color: #f3f4f6; margin: 0; font-family: Arial, sans-serif; }
+        
+        .admin-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            margin: 3rem auto;
+        }
+        
+        .admin-card h1 { color: #1f2937; margin-top: 0; }
+        .admin-card p { color: #4b5563; margin-bottom: 1.5rem; }
+        
+        .admin-card label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: #374151; }
+        .admin-card input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        
+        .primary-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .primary-button:hover { background-color: #1d4ed8; }
+
+      
+        #dashboard-section { display: none; max-width: 900px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+        .admin-table th, .admin-table td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+        .admin-table th { background: #f9fafb; color: #374151; }
+        .btn-accept { background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-right: 8px; font-weight: bold;}
+        .btn-reject { background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;}
+        .status-pending { background: #fef3c7; color: #b45309; padding: 4px 8px; border-radius: 99px; font-size: 12px; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+
+<div style="background: white; padding: 1rem 2rem; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="margin: 0; color: #2563eb;">SP StrictPeek Admin</h2>
+    <a href="#" id="logout-btn" style="display:none; color: #ef4444; text-decoration: none; font-weight: bold;" onclick="logout()">Log Out</a>
+</div>
+
+<main>
+   
+    <section id="login-section" class="admin-card">
+        <h1>Admin Login</h1>
+        <p>Enter your credentials to access the dashboard.</p>
+        
+        <form id="admin-login-form">
+            <label for="admin-email">Email Address</label>
+            <input type="email" id="admin-email" required placeholder="admin@strictpeek.com">
+            
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" required placeholder="••••••••">
+            
+            <button type="submit" class="primary-button">Log In</button>
+        </form>
+    </section>
+
+ 
+    <section id="dashboard-section">
+        <h2>Faculty Approvals</h2>
+        <p>Manage registration requests for StrictPeek.</p>
+        
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="pending-list">
+                <tr><td colspan="4" style="text-align:center;">Loading data...</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const supabaseUrl = 'https://ovutrszqfwbzpsnmdhko.supabase.co';
+    const supabaseKey = 'sb_publishable_NIuQ4n1EJ3AtseiEMhW4Rg_Y6MFiQ0I';
+    const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault(); 
+        
+        const email = document.getElementById('admin-email').value;
+        const password = document.getElementById('admin-password').value;
+
+    
+        const { data, error } = await supabase
+            .from('AdminAccount')
+            .select('*')
+            .eq('email', email)
+            .eq('password', password)
+            .single();
+
+        if (error || !data) {
+            alert("Invalid Admin Credentials! Check your email and password.");
+        } else {
+         
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+            document.getElementById('logout-btn').style.display = 'inline-block';
+            loadPendingUsers();
+        }
+    });
+
+    function logout() {
+        window.location.reload(); 
+    }
+
+    async function loadPendingUsers() {
+        const tbody = document.getElementById('pending-list');
+        const { data, error } = await supabase.from('FacultyAccount').select('*').eq('status', 'pending');
+
+        if (error) {
+            tbody.innerHTML = `<tr><td colspan="4" style="color:red;">Error: ${error.message}</td></tr>`;
+            return;
+        }
+
+        if (data.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No pending registrations.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = '';
+        data.forEach(user => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>${user.full_name}</strong></td>
+                    <td>${user.email}</td>
+                    <td><span class="status-pending">Pending</span></td>
+                    <td>
+                        <button class="btn-accept" onclick="updateStatus('${user.id}', 'accepted')">Accept</button>
+                        <button class="btn-reject" onclick="updateStatus('${user.id}', 'rejected')">Reject</button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    async function updateStatus(userId, newStatus) {
+        if(!confirm(`Are you sure you want to mark this account as ${newStatus}?`)) return;
+
+        const { error } = await supabase
+            .from('FacultyAccount')
+            .update({ status: newStatus })
+            .eq('id', userId);
+
+        if (error) {
+            alert("Failed to update: " + error.message);
+        } else {
+            loadPendingUsers(); 
+        }
+    }
+</script>
+</body>
+</html>
